@@ -1,78 +1,68 @@
 # Umishiru to Shindo
+
 ## 概要
-海しるの強震動情報レイヤーからS-netの観測震度を抽出します。  
-抽出した情報はhttpでリクエストすることにより配列として取得できます。  
-コードは99%がAIによるものです。Pythonなんて書けません。  
-(ツール名があまりにも適当なのでいい案があればください)
+海しるの強震動情報レイヤーを取得し、S-netの観測震度を抽出します。  
+観測震度の情報は、httpサーバーから取得できます。  
+
 ## リリースノート
-### v0.3
-- 取得座標の更新
-- キャッシュ回避の追加
-### v0.2
-- 解析方法の変更  
-- [0Quake様のSnet_Points](https://github.com/0Quake/Zero-Quake/blob/main/src/Resource/Snet_Points.json)を取得座標として使用
+[こちら](https://github.com/t0729/umishiru-snet-shindo/blob/main/release_notes.md)から確認できます。
 
-[ここ](https://github.com/t0729/umishiru-snet-shindo/tree/4c5e7799dc045601b93b20a7061100df251b765f)から使用できます。
-### v0.1
-- 公開
-
-[ここ](https://github.com/t0729/umishiru-snet-shindo/tree/c01c4ba50242311ca269c08ffd168a8b4d561031)から使用できます。
 ## 必要なもの
 - Python
 ### 必要なパッケージ
-- flask
+- aiohttp
+- requests
+- numpy
+- Flask
+- flask-cors
 - Pillow
-- selenium
-- chromedriver_autoinstaller
-- csv
 ### パッケージのインストール
 ```
-pip install flask pillow selenium chromedriver-autoinstaller
+pip install aiohttp requests numpy Flask flask-cors Pillow
 ```
-pipコマンドを使用し、必要なパッケージをインストールします  
+
 ## 使用方法
 1. [ダウンロード](https://github.com/t0729/umishiru-snet-shindo/archive/refs/heads/main.zip)します
 2. 解凍して、main.pyを実行します
-3. 20秒ほど待ちます
-4. [ここ](http://127.0.0.1:5000/shindo)にアクセスします  
+3. 10秒程度待ちます
+4. http://127.0.0.1:5000/shindo にアクセスします  
 
-APIとして使用する場合は、GETメソッドを使用します。  
-また、毎分10秒に自動更新されます。
+30秒ごとに情報を取得します。
+
 ## レスポンス
-レスポンスは配列です。  
+|   キー名   |             内容             |
+|     ---     |            ---            |
+| 観測点コード | 観測震度(`null`の場合もあり) |
+|   `time`   |           更新時刻           |
+
+レスポンス例：
+``` json
+{
+    "N.S1N01": "-3.0",
+    "N.S1N02": "-2.5",
+    "N.S1N03": null,
+    "time": "20260101000000"
+}
 ```
-[-2.5,-2.3,-1.0,-0.9,-0.6,-1.3,-1.8,-2.3,-3.0, (省略) ]
-```
-配列の順番は[ここ](https://github.com/t0729/umishiru-snet-shindo/blob/main/pixels.csv)を確認してください。　　
-7.0は解析の失敗によるものか無効になっている観測点です。表示しないように対策を行ってください。
+観測点コードは[こちら](https://github.com/t0729/umishiru-snet-shindo/blob/main/snet_msil.csv)を確認してください。  
+観測震度が取得できない場合、`null`となります。
+
 ## その他
 ### 使用について
-このツールを使用する場合、クレジットを記載してください。  
-使用の許可は必要はありません。  
+このプログラムを使用したり、参考にする場合、クレジットを記載してください。  
+
 >[!CAUTION]
 >[海洋状況表示システム利用規約](https://www.msil.go.jp/msil/Data/kiyaku_ja.pdf)に従い、出典を必ず記載してください。  
 >例: 海洋状況表示システム ( https://www.msil.go.jp/ )
 
-リポジトリ内にあるファイルについては[クレジット](https://github.com/t0729/umishiru-snet-shindo/tree/c01c4ba50242311ca269c08ffd168a8b4d561031)に記載されています。
 ### 安定性について
-動作の安定性や信頼性は、一切保証できません。  
-**自己責任**で使用してください。  
+このプログラムの安定性や信頼性は、一切保証できません。  
+**自己責任で**使用してください。
+
 ### 問い合わせ先
-- [Discordサーバー](https://discord.gg/R6QeB53AdK)
-- [X(非推奨)](https://x.com/cat_t0729)
->[!WARNING]
->更新頻度を変更する場合は、情報元の負荷を考慮して変更してください。
+- [X](https://x.com/t0729_)
+
 ## クレジット
 ### 情報元
 海しる 強震動情報レイヤー  
-https://www.msil.go.jp/msil/htm/main.html
-### リポジトリ内のファイル
-#### shindo_colors.csv
-ingen084様  
-https://github.com/ingen084/KyoshinShindoColorMap/blob/master/KyoshinShindoColorMap.csv
-#### pixels.csv(v0.2)
-0Quake様  
-https://github.com/0Quake/Zero-Quake/blob/main/src/Resource/Snet_Points.json
-#### pixels.csv(v0.1とv0.3)
-t0729が作成しました。  
-使用に許可は必要ありません。
+https://www.msil.go.jp/map/ja/
